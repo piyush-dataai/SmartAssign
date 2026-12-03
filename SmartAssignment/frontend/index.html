@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartAssign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("sa_theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><span class="logo">🎓</span>
+      <div><h1>SmartAssign</h1><p>Student Assignment Tracker &amp; Deadline Risk Predictor</p></div></div>
+    <div class="right"><button id="theme" class="themebtn" type="button" aria-label="Switch to dark mode">🌙</button><span class="deco" aria-hidden="true">✨📚</span></div>
+  </header>
+
+  <div class="layout">
+    <aside>
+      <nav id="nav">
+        <button data-view="dashboard" class="on"><i>🏠</i>Dashboard</button>
+        <button data-view="predictor"><i>🚨</i>Risk Predictor</button>
+        <button data-view="all"><i>📚</i>All Assignments</button>
+        <button data-view="plan"><i>🗓️</i>Study Plan</button>
+      </nav>
+      <button class="dashed" data-view="predictor">+ Add New Assignment</button>
+      <div class="cheer"><span>★</span><b>You've got this!</b></div>
+    </aside>
+
+    <main>
+      <section id="dashboard">
+        <div class="stats" id="stats"></div>
+        <div class="card">
+          <div class="cardhead"><div><h2>Assignment Database</h2><p>Click a title to diagnose, or click Status to update</p></div>
+            <button class="pbtn" data-view="predictor">+ Add Assignment</button></div>
+          <div class="tablewrap" id="dashTable"></div>
+        </div>
+      </section>
+
+      <section id="predictor" hidden>
+        <div class="two">
+          <form class="card" id="form" novalidate>
+            <div class="cardhead"><h2>🤖 SmartAssign Delay Predictor</h2><span class="tag">Logistic Regression</span></div>
+            <label class="f">Assignment Title (saved to your tracker)<input name="title" required placeholder="e.g. Neural Network project"></label>
+            <div class="pair">
+              <label class="f">Subject<input name="subject" list="subjects" required autocomplete="off" placeholder="Type or pick a subject"></label>
+              <label class="f">Assignment Type<input name="assignment_type" list="types" required autocomplete="off" placeholder="Type or pick a type"></label>
+            </div>
+            <!-- These three values must match the labels the model was trained on. -->
+            <label class="f">Difficulty / Priority Level<select name="assignment_difficulty"><option>Low<option selected>Medium<option>High</select></label>
+            <label class="sl">Days Remaining Until Deadline<output>3 days</output><input type="range" name="days_remaining" min="0" max="30" step="1" value="3" data-unit=" days"></label>
+            <label class="sl">Total Estimated Hours<output>10 hrs</output><input type="range" name="estimated_hours" min="1" max="40" step="1" value="10" data-unit=" hrs"></label>
+            <label class="sl">Current Completion<output>10%</output><input type="range" name="completion_percentage" min="0" max="100" step="5" value="10" data-unit="%"></label>
+            <label class="sl">Daily Study Hours Available<output>2 hrs/day</output><input type="range" name="daily_study_hours" min="0.5" max="12" step="0.1" value="2" data-unit=" hrs/day"></label>
+            <div class="pair">
+              <label class="f">Pending Tasks<input type="number" name="pending_assignments" min="0" step="1" value="4"></label>
+              <label class="f">Past Late Count<input type="number" name="previous_late_submissions" min="0" step="1" value="1"></label>
+              <label class="f">Attendance (%)<input type="number" name="attendance_percentage" min="0" max="100" value="82"></label>
+              <label class="f">Days Since Assigned<input type="number" name="days_since_assigned" min="0" step="1" value="10"></label>
+            </div>
+            <datalist id="subjects"><option value="Mathematics"><option value="Machine Learning"><option value="Database Management"><option value="Data Structures"><option value="Java"><option value="Python"><option value="Operating Systems"><option value="Physics"><option value="English"></datalist>
+            <datalist id="types"><option value="Project"><option value="Homework"><option value="Lab Report"><option value="Quiz Prep"><option value="Presentation"><option value="Essay"></datalist>
+            <button type="submit" class="big">Analyze &amp; Save to Dashboard</button>
+          </form>
+          <div class="card" id="result"><h2>✨ AI Risk Diagnosis</h2>
+            <div class="ready"><span>🎯</span><b>Ready to Analyze</b><p>Set up your assignment on the left and choose <b>Analyze &amp; Save to Dashboard</b> to run the model.</p></div></div>
+        </div>
+      </section>
+
+      <section id="all" hidden>
+        <div class="card"><div class="cardhead"><div><h2>All Assignments</h2><p>Click a title to diagnose, or click Status to update</p></div></div>
+          <div class="tablewrap" id="allTable"></div></div>
+      </section>
+
+      <section id="plan" hidden>
+        <div class="card"><div class="cardhead"><div><h2>Study Plan</h2><p id="plannote"></p></div></div>
+          <div class="plan" id="planrows"></div></div>
+      </section>
+    </main>
+  </div>
+</div>
+<dialog id="modal"></dialog>
+<div id="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>

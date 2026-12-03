@@ -1,0 +1,16 @@
+column_name,description,role
+record_id,Unique record identifier,ID; exclude from model
+student_id,Synthetic student identifier,ID/grouping; exclude from basic model
+subject,Academic subject,Categorical input
+assignment_type,Type of academic task,Categorical input
+days_remaining,Days left until deadline at prediction time,Numerical input
+assignment_difficulty,"Low, Medium, or High",Categorical input
+estimated_hours,Estimated total hours needed for the assignment,Numerical input
+completion_percentage,Progress at the time of prediction,Numerical input
+pending_assignments,Other assignments currently pending,Numerical input
+daily_study_hours,Study hours available per day,Numerical input
+previous_late_submissions,Historical count of late submissions,Numerical input
+attendance_percentage,Attendance percentage,Numerical input
+days_since_assigned,Days since the assignment was given,Numerical input
+actual_submission_delay_days,Observed/simulated days late; outcome detail,Outcome only; NEVER use as an input
+late_submission,"Target: 1 = late, 0 = on time",Target variable
